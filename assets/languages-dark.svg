@@ -8,19 +8,19 @@
 @keyframes rise {from {transform:scaleY(0)} to {transform:scaleY(1)}}
 @keyframes grow {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 </style><rect x="0.00" y="0" width="452.00" height="264" fill="#191A1E"/><g font-family="DejaVu Sans, Arial, sans-serif">
-<rect x="22.00" y="21" width="14.00" height="14" fill="#557AFF"/><text x="48" y="35" font-size="19" font-weight="700" text-anchor="start" fill="#F6F1E6">Top languages</text><rect x="22.00" y="53" width="408.00" height="1" fill="#434448"/><g class="grow" style="animation-delay:0ms"><rect x="22.00" y="77" width="355.96" height="26" fill="#557AFF"/></g>
+<rect x="22.00" y="21" width="14.00" height="14" fill="#557AFF"/><text x="48" y="35" font-size="19" font-weight="700" text-anchor="start" fill="#F6F1E6">Top languages</text><rect x="22.00" y="53" width="408.00" height="1" fill="#434448"/><g class="grow" style="animation-delay:0ms"><rect x="22.00" y="77" width="360.68" height="26" fill="#557AFF"/></g>
 <rect x="22.00" y="135" width="11.00" height="11" fill="#557AFF"/>
 <text x="40" y="146" font-size="15" font-weight="500" text-anchor="start" fill="#F6F1E6">Kotlin</text>
-<text x="215" y="146" font-size="14" font-weight="500" text-anchor="end" fill="#BDBDB8">87.2%</text>
-<g class="grow" style="animation-delay:90ms"><rect x="377.96" y="77" width="46.84" height="26" fill="#FF5B39"/></g>
+<text x="215" y="146" font-size="14" font-weight="500" text-anchor="end" fill="#BDBDB8">88.4%</text>
+<g class="grow" style="animation-delay:90ms"><rect x="382.68" y="77" width="42.05" height="26" fill="#FF5B39"/></g>
 <rect x="237.00" y="135" width="11.00" height="11" fill="#FF5B39"/>
 <text x="255" y="146" font-size="15" font-weight="500" text-anchor="start" fill="#F6F1E6">Python</text>
-<text x="430" y="146" font-size="14" font-weight="500" text-anchor="end" fill="#BDBDB8">11.5%</text>
-<g class="grow" style="animation-delay:180ms"><rect x="424.80" y="77" width="4.16" height="26" fill="#FFC539"/></g>
+<text x="430" y="146" font-size="14" font-weight="500" text-anchor="end" fill="#BDBDB8">10.3%</text>
+<g class="grow" style="animation-delay:180ms"><rect x="424.73" y="77" width="4.21" height="26" fill="#FFC539"/></g>
 <rect x="22.00" y="178" width="11.00" height="11" fill="#FFC539"/>
 <text x="40" y="189" font-size="15" font-weight="500" text-anchor="start" fill="#F6F1E6">C</text>
 <text x="215" y="189" font-size="14" font-weight="500" text-anchor="end" fill="#BDBDB8">1.0%</text>
-<g class="grow" style="animation-delay:270ms"><rect x="428.96" y="77" width="1.04" height="26" fill="#64BA9E"/></g>
+<g class="grow" style="animation-delay:270ms"><rect x="428.94" y="77" width="1.06" height="26" fill="#64BA9E"/></g>
 <rect x="237.00" y="178" width="11.00" height="11" fill="#64BA9E"/>
 <text x="255" y="189" font-size="15" font-weight="500" text-anchor="start" fill="#F6F1E6">Shell</text>
 <text x="430" y="189" font-size="14" font-weight="500" text-anchor="end" fill="#BDBDB8">0.3%</text></g></svg>
