@@ -1,31 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="396" viewBox="0 0 1080 396" role="img">
   <title>Aryan Kumar Singh · Computer Science and Engineering · India</title>
   <rect width="100%" height="100%" fill="#F6F1E6"/>
   <g font-family="DejaVu Sans, Arial, sans-serif" fill="#191915">
 
-    <g font-family="DejaVu Sans Mono, monospace" font-size="19" font-weight="bold">
-      <text x="48" y="51">AKS  /  @ARYANKR01</text>
-      <text x="668" y="51" text-anchor="end">INDIA</text>
+    <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .name {animation: arrive .65s cubic-bezier(.16,.78,.25,1) both}
+      .last {animation-delay:.1s}
+      .pointer {animation: point 7s ease-in-out infinite}
+      .pupils {animation: look 7s ease-in-out infinite}
+      .eyes {transform-origin:180px 157px;animation: blink 7s linear infinite}
+      .wheel {transform-origin:60px 60px;animation: turn 7s cubic-bezier(.66,0,.2,1) infinite}
+      .ticker {animation: roll 12s cubic-bezier(.65,0,.18,1) infinite}
+    }
+    @keyframes arrive {from{transform:translateX(-12px);opacity:.88}to{transform:none;opacity:1}}
+    @keyframes point {0%,15%,100%{transform:translate(0,0)}35%,48%{transform:translate(-206px,6px)}65%,78%{transform:translate(3px,-88px)}}
+    @keyframes look {0%,15%,100%{transform:translate(11px,7px)}35%,48%{transform:translate(-12px,8px)}65%,78%{transform:translate(13px,-3px)}}
+    @keyframes blink {0%,10%,13%,61%,64%,100%{transform:scaleY(1)}11.5%,62.5%{transform:scaleY(.06)}}
+    @keyframes turn {0%,17%{transform:rotate(0deg)}36%,49%{transform:rotate(90deg)}70%,82%{transform:rotate(180deg)}100%{transform:rotate(270deg)}}
+    @keyframes roll {0%,27%{transform:translateY(0)}33%,60%{transform:translateY(-60px)}66%,93%{transform:translateY(-120px)}100%{transform:translateY(-180px)}}
+    </style>
+    <defs><clipPath id="slot"><rect x="78" y="321" width="602" height="47"/></clipPath></defs>
+    <g font-weight="bold" font-family="DejaVu Sans Mono,monospace" font-size="19">
+      <circle cx="55" cy="45" r="9" fill="#F04A2E"/><circle cx="83" cy="45" r="9" fill="#FFBE23"/><circle cx="111" cy="45" r="9" fill="#244ADB"/>
+      <text x="145" y="52">@aryankr01</text><text x="674" y="52" text-anchor="end">AKS / INDIA</text>
     </g>
-    <path d="M48 76H670" stroke="#191915" stroke-width="3"/>
+    <path d="M46 80H674" stroke="#191915" stroke-width="3"/>
     <g font-weight="bold" letter-spacing="-5">
-      <text x="40" y="179" font-size="112">Aryan</text>
-      <text x="42" y="269" font-size="89">Kumar Singh</text>
+      <text class="name" x="39" y="190" font-size="116">Aryan</text>
+      <text class="name last" x="41" y="286" font-size="89">Kumar Singh</text>
     </g>
-    <text x="48" y="327" font-size="24" font-weight="bold">B.Tech  /  Computer Science &amp; Engineering</text>
-    <g transform="translate(720)">
-      <path d="M0 0H240V120H120V240H0Z" fill="#244ADB"/>
-      <path d="M0 120A120 120 0 0 1 120 0V120Z" fill="#FFBE23"/>
-      <path d="M120 0A120 120 0 0 1 240 120H120Z" fill="#191915"/>
-      <g transform="translate(240)"><rect x="0" width="10" height="120"/><rect x="20" width="10" height="120"/><rect x="40" width="10" height="120"/><rect x="60" width="10" height="120"/><rect x="80" width="10" height="120"/><rect x="100" width="10" height="120"/></g>
-      <circle cx="60" cy="180" r="42" fill="#F6F1E6"/>
-      <circle cx="60" cy="180" r="19" fill="#191915"/>
-      <circle cx="240" cy="240" r="120" fill="#F04A2E"/>
-      <path d="M120 240H240V360H120Z" fill="#FFBE23"/>
-      <path d="M120 240L240 360H120Z" fill="#191915"/>
-      <path d="M0 360L120 240V360Z" fill="#244ADB"/>
-      <path d="M241 121H360V240H241Z" fill="#F04A2E"/>
-      <path d="M267 212L334 145M275 145H334V204" fill="none" stroke="#191915" stroke-width="13"/>
+    <path d="M47 333L61 345L47 357" fill="none" stroke="#F04A2E" stroke-width="6"/>
+    <g clip-path="url(#slot)">
+      <g class="ticker" font-family="DejaVu Sans Mono,monospace" font-size="25" font-weight="bold">
+        <text x="83" y="354">Building software</text>
+        <text x="83" y="414">Solving DSA problems</text>
+        <text x="83" y="474">Exploring AI &amp; machine learning</text>
+        <text x="83" y="534">Building software</text>
+      </g>
+    </g>
+    <g transform="translate(720 18)">
+      <rect width="360" height="360" fill="#244ADB"/>
+      <path d="M0 360V240H120V120H240V0H360V360Z" fill="#FFBE23"/>
+      <g class="wheel" fill="#F6F1E6"><rect x="53" y="15" width="14" height="90" transform="rotate(0 60 60)"/><rect x="53" y="15" width="14" height="90" transform="rotate(30 60 60)"/><rect x="53" y="15" width="14" height="90" transform="rotate(60 60 60)"/><rect x="53" y="15" width="14" height="90" transform="rotate(90 60 60)"/><rect x="53" y="15" width="14" height="90" transform="rotate(120 60 60)"/><rect x="53" y="15" width="14" height="90" transform="rotate(150 60 60)"/></g>
+      <path d="M240 0H360V120Z" fill="#181818"/>
+      <path d="M40 321V164A140 140 0 0 1 320 164V321Z" fill="#F04A2E"/>
+      <g class="eyes">
+        <g fill="#FFF9EA"><ellipse cx="134" cy="157" rx="43" ry="54"/><ellipse cx="226" cy="157" rx="43" ry="54"/></g>
+        <g class="pupils" fill="#191919"><circle cx="134" cy="157" r="23"/><circle cx="226" cy="157" r="23"/></g>
+      </g>
+      <path d="M134 239Q180 291 226 239" stroke="#191919" stroke-width="12" fill="none"/>
+      <path d="M0 360V284L76 360Z" fill="#F6F1E6"/>
+      <g class="pointer"><path d="M274 252L286 337L304 315L322 345L339 335L321 305L349 301Z" stroke="#191919" stroke-width="6" fill="#FFF9EA" stroke-linejoin="round"/></g>
     </g>
   </g>
 </svg>

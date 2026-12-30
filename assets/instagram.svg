@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="66" viewBox="0 0 228 66">
+<title>Instagram</title>
+<rect x="5" y="5" width="222" height="60" fill="#111"/>
+<rect x="1.5" y="1.5" width="219" height="57" fill="#FF684C" stroke="#141414" stroke-width="3"/>
+<g transform="translate(11 12)" fill="none" stroke="#161616" stroke-linecap="round" stroke-width="3.5"><rect x="3" y="2" width="31" height="31" rx="9"/><circle cx="18.5" cy="17.5" r="7"/><circle cx="28" cy="8" r="1"/></g>
+<text x="59" y="37" font-size="20" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" fill="#141414">Instagram</text>
+<path d="M188 37L204 21M190 21H204V35" fill="none" stroke="#141414" stroke-width="3"/>
+</svg>

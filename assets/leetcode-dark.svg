@@ -1,18 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="226" viewBox="0 0 920 226" role="img"><title>LeetCode  /  @4ryanks</title>
-<rect x="0.00" y="0" width="920.00" height="226" fill="#191A1E"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .rise, .grow {transform-box:fill-box;animation:.85s cubic-bezier(.2,.8,.2,1) both}
+  .rise {transform-origin:bottom;animation-name:rise}
+  .grow {transform-origin:left;animation-name:grow}
+}
+@keyframes rise {from {transform:scaleY(0)} to {transform:scaleY(1)}}
+@keyframes grow {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+</style><rect x="0.00" y="0" width="920.00" height="226" fill="#191A1E"/><g font-family="DejaVu Sans, Arial, sans-serif">
 <rect x="22.00" y="21" width="14.00" height="14" fill="#FF5B39"/><text x="48" y="35" font-size="19" font-weight="700" text-anchor="start" fill="#F6F1E6">LeetCode  /  @4ryanks</text><rect x="22.00" y="53" width="876.00" height="1" fill="#434448"/><text x="22" y="124" font-size="57" font-weight="700" text-anchor="start" fill="#F6F1E6">9</text>
 <text x="22" y="158" font-size="19" font-weight="500" text-anchor="start" fill="#F6F1E6">Problems solved</text>
 <text x="898" y="35" font-size="17" font-weight="500" text-anchor="end" fill="#BDBDB8">Global rank #5,000,001</text>
 <text x="280" y="91" font-size="17" font-weight="500" text-anchor="start" fill="#F6F1E6">Easy</text>
 <rect x="370.00" y="78" width="360.00" height="13" fill="#434448"/>
-<rect x="370.00" y="78" width="200.00" height="13" fill="#557AFF"/>
+<g class="grow" style="animation-delay:0ms"><rect x="370.00" y="78" width="200.00" height="13" fill="#557AFF"/></g>
 <text x="898" y="91" font-size="17" font-weight="500" text-anchor="end" fill="#F6F1E6">5 / 983</text>
 <text x="280" y="129" font-size="17" font-weight="500" text-anchor="start" fill="#F6F1E6">Medium</text>
 <rect x="370.00" y="116" width="360.00" height="13" fill="#434448"/>
-<rect x="370.00" y="116" width="160.00" height="13" fill="#FFC539"/>
+<g class="grow" style="animation-delay:110ms"><rect x="370.00" y="116" width="160.00" height="13" fill="#FFC539"/></g>
 <text x="898" y="129" font-size="17" font-weight="500" text-anchor="end" fill="#F6F1E6">4 / 2,168</text>
 <text x="280" y="167" font-size="17" font-weight="500" text-anchor="start" fill="#F6F1E6">Hard</text>
 <rect x="370.00" y="154" width="360.00" height="13" fill="#434448"/>
-<rect x="370.00" y="154" width="0.00" height="13" fill="#FF5B39"/>
+<g class="grow" style="animation-delay:220ms"><rect x="370.00" y="154" width="0.00" height="13" fill="#FF5B39"/></g>
 <text x="898" y="167" font-size="17" font-weight="500" text-anchor="end" fill="#F6F1E6">0 / 1,006</text>
 <text x="280" y="203" font-size="15" font-weight="500" text-anchor="start" fill="#BDBDB8">Bar length shows the share of solved problems.</text></g></svg>

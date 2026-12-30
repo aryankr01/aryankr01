@@ -166,6 +166,22 @@ def text(x, y, value, size=16, color=INK, anchor="start", weight=500):
             f'text-anchor="{anchor}" fill="{color}">{esc(value)}</text>')
 
 
+MOTION = """<style>
+@media (prefers-reduced-motion: no-preference) {
+  .rise, .grow {transform-box:fill-box;animation:.85s cubic-bezier(.2,.8,.2,1) both}
+  .rise {transform-origin:bottom;animation-name:rise}
+  .grow {transform-origin:left;animation-name:grow}
+}
+@keyframes rise {from {transform:scaleY(0)} to {transform:scaleY(1)}}
+@keyframes grow {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+</style>"""
+
+
+def chart_bar(x, y, w, h, color, motion, delay):
+    return (f'<g class="{motion}" style="animation-delay:{delay}ms">'
+            + rect(x, y, w, h, color) + '</g>')
+
+
 def rect(x, y, w, h, color):
     return f'<rect x="{x:.2f}" y="{y}" width="{w:.2f}" height="{h}" fill="{color}"/>'
 
@@ -173,7 +189,7 @@ def rect(x, y, w, h, color):
 def panel(w, h, title, accent, items):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
             f'viewBox="0 0 {w} {h}" role="img"><title>{esc(title)}</title>\n'
-            + rect(0, 0, w, h, PAPER)
+            + MOTION + rect(0, 0, w, h, PAPER)
             + '<g font-family="DejaVu Sans, Arial, sans-serif">\n'
             + rect(22, 21, 14, 14, accent)
             + text(48, 35, title, 19, weight=700)
@@ -205,7 +221,7 @@ def lang_card(g):
         width = 408 * count / total
         x, y = 22 + (i % 2)*215, 146 + (i//2)*43
         size = min(15, 207 / max(len(name), 1))
-        body.extend([rect(left, 77, width, 26, color), rect(x, y-11, 11, 11, color),
+        body.extend([chart_bar(left, 77, width, 26, color, "grow", i*90), rect(x, y-11, 11, 11, color),
                      text(x+18, y, name, size),
                      text(x+193, y, f"{100*count/total:.1f}%", 14, MUTED, "end")])
         left += width
@@ -248,7 +264,7 @@ def graph_card(g):
         x = 22 + step*i
         height = max(3, round(98*counts[i]/max(peak, 1)))
         color = LINE if not counts[i] else RED if counts[i] == peak else BLUE
-        body.append(rect(x, 172-height, step-4, height, color))
+        body.append(chart_bar(x, 172-height, step-4, height, color, "rise", i*15))
         if month != previous and i > 1 and x < 875:
             body.append(text(round(x), 199, month, 15, MUTED))
         previous = month
@@ -264,7 +280,7 @@ def leetcode_card(lc):
         y = 91 + i*38
         width = 360 * solved[label]/max(solved["All"], 1)
         body.extend([text(280, y, label, 17), rect(370, y-13, 360, 13, LINE),
-                     rect(370, y-13, width, 13, [BLUE, GOLD, RED][i]),
+                     chart_bar(370, y-13, width, 13, [BLUE, GOLD, RED][i], "grow", i*110),
                      text(898, y, f'{solved[label]:,} / {lc["total"][label]:,}', 17, INK, "end")])
     body.append(text(280, 203, "Bar length shows the share of solved problems.", 15, MUTED))
     return panel(920, 226, f"LeetCode  /  @{LC_USER}", RED, body)

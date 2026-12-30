@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="202" viewBox="0 0 920 202" role="img"><title>GitHub achievements</title>
-<rect x="0.00" y="0" width="920.00" height="202" fill="#191A1E"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .rise, .grow {transform-box:fill-box;animation:.85s cubic-bezier(.2,.8,.2,1) both}
+  .rise {transform-origin:bottom;animation-name:rise}
+  .grow {transform-origin:left;animation-name:grow}
+}
+@keyframes rise {from {transform:scaleY(0)} to {transform:scaleY(1)}}
+@keyframes grow {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+</style><rect x="0.00" y="0" width="920.00" height="202" fill="#191A1E"/><g font-family="DejaVu Sans, Arial, sans-serif">
 <rect x="22.00" y="21" width="14.00" height="14" fill="#FFC539"/><text x="48" y="35" font-size="19" font-weight="700" text-anchor="start" fill="#F6F1E6">GitHub achievements</text><rect x="22.00" y="53" width="876.00" height="1" fill="#434448"/><text x="24" y="94" font-size="19" font-weight="500" text-anchor="start" fill="#F6F1E6">Contributions</text>
-<text x="24" y="141" font-size="37" font-weight="700" text-anchor="start" fill="#F6F1E6">31</text>
+<text x="24" y="141" font-size="37" font-weight="700" text-anchor="start" fill="#F6F1E6">32</text>
 <text x="24" y="174" font-size="17" font-weight="500" text-anchor="start" fill="#BDBDB8">Past 12 months</text>
 <rect x="308.00" y="76" width="1.00" height="103" fill="#434448"/>
 <text x="328" y="94" font-size="19" font-weight="500" text-anchor="start" fill="#F6F1E6">Current streak</text>

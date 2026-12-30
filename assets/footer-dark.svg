@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="90" viewBox="0 0 1080 90" role="img">
-  <title>Thanks for stopping by. Let’s build something great.</title>
+  <title>Have an idea? Let’s build it together.</title>
   <rect width="100%" height="100%" fill="#191A1E"/>
   <g font-family="DejaVu Sans, Arial, sans-serif" fill="#F6F1E6">
 
-    <circle cx="45" cy="45" r="45" fill="#FF5B39"/>
+    <style>@media (prefers-reduced-motion:no-preference){.ball{animation:hop 3s ease-in-out infinite;transform-origin:45px 45px}}@keyframes hop{0%,60%,100%{transform:scale(1)}75%{transform:scale(.65)}}</style>
+    <circle class="ball" cx="45" cy="45" r="45" fill="#FF5B39"/>
     <path d="M90 90L180 0V90Z" fill="#557AFF"/>
     <rect x="180" width="90" height="90" fill="#FFC539"/>
-    <text x="306" y="55" font-size="26" font-weight="bold">Thanks for stopping by. Let’s build something great.</text>
+    <text x="306" y="55" font-size="26" font-weight="bold">Have an idea? Let’s build it together.</text>
   </g>
 </svg>
