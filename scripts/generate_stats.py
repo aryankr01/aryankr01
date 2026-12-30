@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate animated SVG stat cards for the profile README (stdlib only).
+"""Generate light and dark SVG stat cards for the profile README (stdlib only).
 
 Usage
   python scripts/generate_stats.py            # live data (needs GITHUB_TOKEN for GitHub cards)
@@ -13,33 +13,13 @@ import html
 import json
 import os
 import random
+import re
 import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 GH_USER = os.environ.get("GH_USER", "aryankr01")
 LC_USER = os.environ.get("LC_USER", "4ryanks")
-SANS = "'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif"
-PALETTE = ["#58a6ff", "#bc8cff", "#3fb950", "#ffa657", "#ff7b72", "#79c0ff"]
-
-CSS = """
-text{font-family:%s}
-.t{font-size:15px;font-weight:600;fill:#e6edf3}
-.u{font-size:12px;fill:#8b949e}
-.n{font-size:25px;font-weight:700}
-.l{font-size:12px;fill:#8b949e}
-.s{font-size:11px;fill:#6e7681}
-.a{animation:fade .8s ease-out both}
-.g{transform-box:fill-box;transform-origin:left center;animation:grow 1.3s cubic-bezier(.2,.8,.2,1) both}
-.ring{animation:ring 1.6s cubic-bezier(.2,.8,.2,1) both}
-.dl{stroke-dasharray:1;animation:draw 2.6s ease-out both}
-.bar{animation:sheen 4s ease-in-out infinite alternate}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes ring{from{stroke-dasharray:0 100}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes sheen{from{opacity:.55}to{opacity:1}}
-""" % SANS
 
 
 def esc(s):
@@ -56,28 +36,6 @@ def short(d):
     return f"{dt.strftime('%b')} {dt.day}"
 
 
-def card(w, h, title, tag, body):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="{esc(title)}">
-<defs>
-<clipPath id="c"><rect width="{w}" height="{h}" rx="14"/></clipPath>
-<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset=".5" stop-color="#bc8cff"/><stop offset="1" stop-color="#3fb950"/></linearGradient>
-<linearGradient id="lc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffa116"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient>
-</defs>
-<style>{CSS}</style>
-<g clip-path="url(#c)">
-<rect width="{w}" height="{h}" fill="#0d1117"/>
-<rect width="{w}" height="3" fill="url(#ac)" class="bar"/>
-<circle cx="{w-30}" cy="-20" r="110" fill="#58a6ff" fill-opacity=".06"/>
-<circle cx="14" cy="22" r="4" fill="#58a6ff"><animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
-<text class="t" x="28" y="27">{esc(title)}</text>
-<text class="u" x="{w-20}" y="27" text-anchor="end">{esc(tag)}</text>
-{body}
-</g>
-<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" stroke="#30363d"/>
-</svg>"""
-
-
-# ───────────────────────── data ─────────────────────────
 def gh_graphql(token):
     q = """query($login:String!){user(login:$login){
       followers{totalCount}
@@ -194,150 +152,130 @@ def streaks(days):
 
 
 # ───────────────────────── cards ─────────────────────────
+# One palette for the two widths used by the README.
+INK = "#F6F1E6"
+PAPER = "#191A1E"
+MUTED = "#BDBDB8"
+LINE = "#434448"
+BLUE, RED, GOLD = "#557AFF", "#FF5B39", "#FFC539"
+PALETTE = [BLUE, RED, GOLD, "#64BA9E", "#AE86DE", "#EF8CB0"]
+
+
+def text(x, y, value, size=16, color=INK, anchor="start", weight=500):
+    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
+            f'text-anchor="{anchor}" fill="{color}">{esc(value)}</text>')
+
+
+def rect(x, y, w, h, color):
+    return f'<rect x="{x:.2f}" y="{y}" width="{w:.2f}" height="{h}" fill="{color}"/>'
+
+
+def panel(w, h, title, accent, items):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+            f'viewBox="0 0 {w} {h}" role="img"><title>{esc(title)}</title>\n'
+            + rect(0, 0, w, h, PAPER)
+            + '<g font-family="DejaVu Sans, Arial, sans-serif">\n'
+            + rect(22, 21, 14, 14, accent)
+            + text(48, 35, title, 19, weight=700)
+            + rect(22, 53, w-44, 1, LINE)
+            + '\n'.join(items) + '</g></svg>\n')
+
+
 def stats_card(g):
-    tiles = [("Total Stars", g["stars"]), ("Commits (1y)", g["commits"]), ("Pull Requests", g["prs"]),
-             ("Issues", g["issues"]), ("Public Repos", g["repos"]), ("Followers", g["followers"])]
     body = []
-    for i, (label, val) in enumerate(tiles):
-        x, y = 28 + (i % 2) * 208, 84 + (i // 2) * 44
-        body.append(
-            f'<g class="a" style="animation-delay:{.12*i:.2f}s">'
-            f'<rect x="{x-10}" y="{y-26}" width="3" height="38" rx="1.5" fill="{PALETTE[i]}"/>'
-            f'<text class="n" x="{x}" y="{y}" fill="{PALETTE[i]}">{fmt(val)}</text>'
-            f'<text class="l" x="{x}" y="{y+16}">{label}</text></g>')
-    return card(440, 210, "GitHub Stats", f"@{GH_USER}", "\n".join(body))
-
-
-def streak_card(g):
-    cur, cr, (lon, ls, le) = streaks(g["days"])
-    pct = min(100, round(100 * cur / max(lon, 1)))
-    rng = lambda a, b: f"{short(a)} – {short(b)}" if a and b else "no active streak"
-    body = f"""
-<line x1="147" y1="60" x2="147" y2="180" stroke="#21262d"/><line x1="293" y1="60" x2="293" y2="180" stroke="#21262d"/>
-<g class="a"><text class="n" x="73" y="110" text-anchor="middle" fill="#58a6ff">{fmt(g['total'])}</text>
-<text class="l" x="73" y="132" text-anchor="middle">Contributions</text><text class="s" x="73" y="150" text-anchor="middle">last 12 months</text></g>
-<g class="a" style="animation-delay:.2s">
-<circle cx="220" cy="105" r="36" stroke="#21262d" stroke-width="6"/>
-<circle class="ring" cx="220" cy="105" r="36" stroke="url(#ac)" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="{pct} 100" transform="rotate(-90 220 105)"/>
-<text class="n" x="220" y="114" text-anchor="middle" fill="#e6edf3">{cur}</text>
-<text class="l" x="220" y="163" text-anchor="middle" fill="#e6edf3" style="fill:#e6edf3;font-weight:600">Current Streak</text>
-<text class="s" x="220" y="181" text-anchor="middle">{rng(*cr)}</text></g>
-<g class="a" style="animation-delay:.4s"><text class="n" x="367" y="110" text-anchor="middle" fill="#ffa657">{lon}</text>
-<text class="l" x="367" y="132" text-anchor="middle">Longest Streak</text><text class="s" x="367" y="150" text-anchor="middle">{rng(ls, le)}</text></g>"""
-    return card(440, 210, "Contribution Streak", f"@{GH_USER}", body)
+    for i, (key, label) in enumerate([
+        ("repos", "Public repos"), ("commits", "Commits · 1y"),
+        ("stars", "Stars"), ("followers", "Followers"),
+        ("prs", "Pull requests"), ("issues", "Issues")
+    ]):
+        x, y = 22 + (i % 2)*221, 90 + (i//2)*65
+        body.extend([text(x, y, fmt(g[key]), 29, weight=700),
+                     text(x, y+20, label, 15, MUTED)])
+    return panel(452, 264, "GitHub", RED, body)
 
 
 def lang_card(g):
     langs = g["langs"][:6]
-    total = sum(s for _, s, _ in langs) or 1
+    total = sum(n for _, n, _ in langs) or 1
+    body, left = [], 22
     if not langs:
-        return card(440, 210, "Top Languages", f"@{GH_USER}",
-                    '<text class="l" x="220" y="115" text-anchor="middle">Push some code and this fills up</text>')
-    segs, x = [], 28.0
-    for i, (n, s, c) in enumerate(langs):
-        w = 384 * s / total
-        segs.append(f'<rect class="g" x="{x:.1f}" y="52" width="{w:.1f}" height="10" fill="{c}" style="animation-delay:{.1*i:.1f}s"/>')
-        x += w
-    leg = []
-    for i, (n, s, c) in enumerate(langs):
-        lx, ly = 28 + (i % 2) * 200, 98 + (i // 2) * 36
-        leg.append(f'<g class="a" style="animation-delay:{.15*i+.3:.2f}s"><circle cx="{lx+5}" cy="{ly-4}" r="5" fill="{c}"/>'
-                   f'<text class="t" x="{lx+18}" y="{ly}" style="font-size:13px">{esc(n)}</text>'
-                   f'<text class="l" x="{lx+170}" y="{ly}" text-anchor="end">{100*s/total:.1f}%</text></g>')
-    body = f'<clipPath id="b"><rect x="28" y="52" width="384" height="10" rx="5"/></clipPath><g clip-path="url(#b)">{"".join(segs)}</g>' + "".join(leg)
-    return card(440, 210, "Top Languages", f"@{GH_USER}", body)
+        body.append(text(22, 113, "No language data yet", 16, MUTED))
+    for i, (name, count, _) in enumerate(langs):
+        color = PALETTE[i]
+        width = 408 * count / total
+        x, y = 22 + (i % 2)*215, 146 + (i//2)*43
+        size = min(15, 207 / max(len(name), 1))
+        body.extend([rect(left, 77, width, 26, color), rect(x, y-11, 11, 11, color),
+                     text(x+18, y, name, size),
+                     text(x+193, y, f"{100*count/total:.1f}%", 14, MUTED, "end")])
+        left += width
+    return panel(452, 264, "Top languages", BLUE, body)
 
 
-def leetcode_card(lc):
-    S, T = lc["solved"], lc["total"]
-    pct = min(100, round(100 * S["All"] / max(T["All"], 1), 1))
-    rows = []
-    for i, (name, col) in enumerate([("Easy", "#00b8a3"), ("Medium", "#ffc01e"), ("Hard", "#ef4743")]):
-        y = 78 + i * 38
-        w = 236 * S[name] / max(T[name], 1)
-        rows.append(
-            f'<g class="a" style="animation-delay:{.15*i+.2:.2f}s"><text class="t" x="176" y="{y}" style="font-size:13px;fill:{col}">{name}</text>'
-            f'<text class="l" x="412" y="{y}" text-anchor="end"><tspan fill="#e6edf3" font-weight="600">{S[name]}</tspan> / {T[name]}</text>'
-            f'<rect x="176" y="{y+8}" width="236" height="6" rx="3" fill="#21262d"/>'
-            f'<rect class="g" x="176" y="{y+8}" width="{max(w, 0):.1f}" height="6" rx="3" fill="{col}" style="animation-delay:{.15*i+.3:.2f}s"/></g>')
-    rank = f"Global rank #{lc['rank']:,}" if lc["rank"] else "Global rank —"
-    body = f"""
-<g class="a"><circle cx="90" cy="110" r="46" stroke="#21262d" stroke-width="8"/>
-<circle class="ring" cx="90" cy="110" r="46" stroke="url(#lc)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="{pct} 100" transform="rotate(-90 90 110)"/>
-<text class="n" x="90" y="112" text-anchor="middle" fill="#e6edf3">{S['All']}</text>
-<text class="l" x="90" y="129" text-anchor="middle">solved</text></g>
-<text class="s" x="90" y="184" text-anchor="middle">{rank}</text>
-{''.join(rows)}"""
-    return card(440, 210, "LeetCode Progress", f"@{LC_USER}", body)
+def streak_card(g):
+    cur, (cs, ce), (best, bs, be) = streaks(g["days"])
 
+    def span(a, b):
+        if not a:
+            return "—"
+        return short(a) if a == b else f"{short(a)} – {short(b)}"
 
-def smooth(pts, top, bot):
-    cl = lambda v: min(max(v, top), bot)
-    d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
-    for i in range(len(pts) - 1):
-        p0, p1, p2 = pts[max(i - 1, 0)], pts[i], pts[i + 1]
-        p3 = pts[i + 2] if i + 2 < len(pts) else p2
-        c1 = (p1[0] + (p2[0] - p0[0]) / 6, cl(p1[1] + (p2[1] - p0[1]) / 6))
-        c2 = (p2[0] - (p3[0] - p1[0]) / 6, cl(p2[1] - (p3[1] - p1[1]) / 6))
-        d += f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]:.1f},{p2[1]:.1f}"
-    return d
+    body = []
+    for i, (number, label, dates) in enumerate([
+        (g["total"], "Contributions", "Past 12 months"),
+        (cur, "Current streak", span(cs, ce)),
+        (best, "Longest streak", span(bs, be))
+    ]):
+        x = 24 + i*304
+        if i:
+            body.append(rect(x-20, 76, 1, 103, LINE))
+        unit = "" if i == 0 else (" day" if number == 1 else " days")
+        body.extend([text(x, 94, label, 19), text(x, 141, fmt(number)+unit, 37, weight=700),
+                     text(x, 174, dates, 17, MUTED)])
+    return panel(920, 202, "GitHub achievements", GOLD, body)
 
 
 def graph_card(g):
     days = g["days"]
-    weeks = [days[i:i + 7] for i in range(0, len(days), 7)]
-    sums = [sum(c for _, c in w) for w in weeks]
-    x0, x1, top, bot = 50, 860, 78, 196
-    mx = max(max(sums), 1)
-    pts = [(x0 + (x1 - x0) * i / max(len(sums) - 1, 1), bot - (bot - top) * s / mx) for i, s in enumerate(sums)]
-    line = smooth(pts, top, bot)
-    area = f"{line} L{pts[-1][0]:.1f},{bot} L{pts[0][0]:.1f},{bot} Z"
-    grid = "".join(
-        f'<line x1="{x0}" x2="{x1}" y1="{y}" y2="{y}" stroke="#21262d" stroke-dasharray="3 5"/>'
-        f'<text class="s" x="{x0-10}" y="{y+4}" text-anchor="end">{int(mx*f)}</text>'
-        for f, y in [(1, top), (.5, (top + bot) / 2), (0, bot)])
-    months, prev = "", None
-    for i, w in enumerate(weeks):
-        m = datetime.fromisoformat(w[0][0]).strftime("%b")
-        if m != prev and i > 1:
-            months += f'<text class="s" x="{pts[i][0]:.1f}" y="{bot+20}" text-anchor="middle">{m}</text>'
-        prev = m
-    peak = max(range(len(sums)), key=lambda i: sums[i])
-    body = f"""
-<defs><linearGradient id="af" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58a6ff" stop-opacity=".35"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></linearGradient></defs>
-{grid}{months}
-<path d="{area}" fill="url(#af)" class="a" style="animation-delay:.6s"/>
-<path class="dl" d="{line}" pathLength="1" stroke="url(#ac)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<g class="a" style="animation-delay:1.8s"><circle cx="{pts[peak][0]:.1f}" cy="{pts[peak][1]:.1f}" r="4.5" fill="#0d1117" stroke="#ffa657" stroke-width="2"/>
-<text class="s" x="{pts[peak][0]:.1f}" y="{pts[peak][1]-12:.1f}" text-anchor="middle" style="fill:#ffa657">peak week · {sums[peak]}</text></g>
-<circle r="5" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" path="{line}"/></circle>
-<circle r="11" fill="#58a6ff" fill-opacity=".25"><animateMotion dur="7s" repeatCount="indefinite" path="{line}"/></circle>"""
-    return card(900, 232, "Contribution Activity", f"{fmt(g['total'])} contributions · last 12 months", body)
+    weeks = [days[i:i+7] for i in range(0, len(days), 7)]
+    counts = [sum(n for _, n in week) for week in weeks]
+    peak = max(counts, default=0)
+    step = 876 / max(len(weeks), 1)
+    body = [text(898, 35, f"Peak week · {fmt(peak)}", 17, MUTED, "end")]
+    previous = None
+    for i, week in enumerate(weeks):
+        month = datetime.fromisoformat(week[0][0]).strftime("%b")
+        x = 22 + step*i
+        height = max(3, round(98*counts[i]/max(peak, 1)))
+        color = LINE if not counts[i] else RED if counts[i] == peak else BLUE
+        body.append(rect(x, 172-height, step-4, height, color))
+        if month != previous and i > 1 and x < 875:
+            body.append(text(round(x), 199, month, 15, MUTED))
+        previous = month
+    return panel(920, 222, "Weekly contributions · past year", BLUE, body)
 
 
+def leetcode_card(lc):
+    solved = lc["solved"]
+    body = [text(22, 124, fmt(solved["All"]), 57, weight=700),
+            text(22, 158, "Problems solved", 19),
+            text(898, 35, f'Global rank #{lc["rank"]:,}', 17, MUTED, "end")]
+    for i, label in enumerate(["Easy", "Medium", "Hard"]):
+        y = 91 + i*38
+        width = 360 * solved[label]/max(solved["All"], 1)
+        body.extend([text(280, y, label, 17), rect(370, y-13, 360, 13, LINE),
+                     rect(370, y-13, width, 13, [BLUE, GOLD, RED][i]),
+                     text(898, y, f'{solved[label]:,} / {lc["total"][label]:,}', 17, INK, "end")])
+    body.append(text(280, 203, "Bar length shows the share of solved problems.", 15, MUTED))
+    return panel(920, 226, f"LeetCode  /  @{LC_USER}", RED, body)
 
-# ───────────────────────── theme conversion ─────────────────────────
-DARK_TO_LIGHT = {
-    "#0d1117": "#ffffff",
-    "#161b22": "#f6f8fa",
-    "#21262d": "#d0d7de",
-    "#30363d": "#d8dee4",
-    "#e6edf3": "#1f2328",
-    "#c9d1d9": "#24292f",
-    "#8b949e": "#656d76",
-    "#6e7681": "#818a91",
-    "#484f58": "#8c959f",
-    "#fff": "#1f2328",
-}
 
 def light_variant(svg):
-    # Keep accent colors intact while translating GitHub dark neutrals to light neutrals.
-    out = svg
-    for src, dst in DARK_TO_LIGHT.items():
-        out = out.replace(src, dst)
-    return out
+    colors = {INK: PAPER, PAPER: INK, LINE: "#D9D4C9", MUTED: "#54524E",
+              RED: "#F04A2E", BLUE: "#244ADB", GOLD: "#FFBE23"}
+    return re.sub(r'#[0-9A-F]{6}', lambda m: colors.get(m[0], m[0]), svg)
 
-# ───────────────────────── main ─────────────────────────
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true")

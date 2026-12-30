@@ -21,7 +21,7 @@ Upload everything in this repository while preserving the folders:
 
 The workflow uses GitHub's built-in `GITHUB_TOKEN`; no personal access token is required.
 
-It updates the generated SVG cards weekly and can also be run manually from **Actions → Update Profile Stats → Run workflow**.
+It updates the generated SVG cards every six hours and can also be run manually from **Actions → Update Profile Stats → Run workflow**.
 
 ## 4. Theme support
 
