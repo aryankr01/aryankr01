@@ -8,9 +8,9 @@
 @keyframes rise {from {transform:scaleY(0)} to {transform:scaleY(1)}}
 @keyframes grow {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 </style><rect x="0.00" y="0" width="920.00" height="222" fill="#191A1E"/><g font-family="DejaVu Sans, Arial, sans-serif">
-<rect x="22.00" y="21" width="14.00" height="14" fill="#557AFF"/><text x="48" y="35" font-size="19" font-weight="700" text-anchor="start" fill="#F6F1E6">Weekly contributions · past year</text><rect x="22.00" y="53" width="876.00" height="1" fill="#434448"/><text x="898" y="35" font-size="17" font-weight="500" text-anchor="end" fill="#BDBDB8">Peak week · 11</text>
+<rect x="22.00" y="21" width="14.00" height="14" fill="#557AFF"/><text x="48" y="35" font-size="19" font-weight="700" text-anchor="start" fill="#F6F1E6">Weekly contributions · past year</text><rect x="22.00" y="53" width="876.00" height="1" fill="#434448"/><text x="898" y="35" font-size="17" font-weight="500" text-anchor="end" fill="#BDBDB8">Peak week · 14</text>
 <g class="rise" style="animation-delay:0ms"><rect x="22.00" y="169" width="12.53" height="3" fill="#434448"/></g>
-<g class="rise" style="animation-delay:15ms"><rect x="38.53" y="127" width="12.53" height="45" fill="#557AFF"/></g>
+<g class="rise" style="animation-delay:15ms"><rect x="38.53" y="137" width="12.53" height="35" fill="#557AFF"/></g>
 <g class="rise" style="animation-delay:30ms"><rect x="55.06" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:45ms"><rect x="71.58" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:60ms"><rect x="88.11" y="169" width="12.53" height="3" fill="#434448"/></g>
@@ -41,7 +41,7 @@
 <g class="rise" style="animation-delay:360ms"><rect x="418.68" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:375ms"><rect x="435.21" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:390ms"><rect x="451.74" y="169" width="12.53" height="3" fill="#434448"/></g>
-<g class="rise" style="animation-delay:405ms"><rect x="468.26" y="154" width="12.53" height="18" fill="#557AFF"/></g>
+<g class="rise" style="animation-delay:405ms"><rect x="468.26" y="158" width="12.53" height="14" fill="#557AFF"/></g>
 <text x="468" y="199" font-size="15" font-weight="500" text-anchor="start" fill="#BDBDB8">Jul</text>
 <g class="rise" style="animation-delay:420ms"><rect x="484.79" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:435ms"><rect x="501.32" y="169" width="12.53" height="3" fill="#434448"/></g>
@@ -51,16 +51,16 @@
 <g class="rise" style="animation-delay:480ms"><rect x="550.91" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:495ms"><rect x="567.43" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:510ms"><rect x="583.96" y="169" width="12.53" height="3" fill="#434448"/></g>
-<g class="rise" style="animation-delay:525ms"><rect x="600.49" y="154" width="12.53" height="18" fill="#557AFF"/></g>
+<g class="rise" style="animation-delay:525ms"><rect x="600.49" y="158" width="12.53" height="14" fill="#557AFF"/></g>
 <g class="rise" style="animation-delay:540ms"><rect x="617.02" y="169" width="12.53" height="3" fill="#434448"/></g>
 <text x="617" y="199" font-size="15" font-weight="500" text-anchor="start" fill="#BDBDB8">Sep</text>
 <g class="rise" style="animation-delay:555ms"><rect x="633.55" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:570ms"><rect x="650.08" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:585ms"><rect x="666.60" y="169" width="12.53" height="3" fill="#434448"/></g>
-<g class="rise" style="animation-delay:600ms"><rect x="683.13" y="74" width="12.53" height="98" fill="#FF5B39"/></g>
+<g class="rise" style="animation-delay:600ms"><rect x="683.13" y="95" width="12.53" height="77" fill="#557AFF"/></g>
 <text x="683" y="199" font-size="15" font-weight="500" text-anchor="start" fill="#BDBDB8">Oct</text>
 <g class="rise" style="animation-delay:615ms"><rect x="699.66" y="169" width="12.53" height="3" fill="#434448"/></g>
-<g class="rise" style="animation-delay:630ms"><rect x="716.19" y="136" width="12.53" height="36" fill="#557AFF"/></g>
+<g class="rise" style="animation-delay:630ms"><rect x="716.19" y="144" width="12.53" height="28" fill="#557AFF"/></g>
 <g class="rise" style="animation-delay:645ms"><rect x="732.72" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:660ms"><rect x="749.25" y="169" width="12.53" height="3" fill="#434448"/></g>
 <text x="749" y="199" font-size="15" font-weight="500" text-anchor="start" fill="#BDBDB8">Nov</text>
@@ -72,4 +72,4 @@
 <text x="832" y="199" font-size="15" font-weight="500" text-anchor="start" fill="#BDBDB8">Dec</text>
 <g class="rise" style="animation-delay:750ms"><rect x="848.42" y="169" width="12.53" height="3" fill="#434448"/></g>
 <g class="rise" style="animation-delay:765ms"><rect x="864.94" y="169" width="12.53" height="3" fill="#434448"/></g>
-<g class="rise" style="animation-delay:780ms"><rect x="881.47" y="92" width="12.53" height="80" fill="#557AFF"/></g></g></svg>
+<g class="rise" style="animation-delay:780ms"><rect x="881.47" y="74" width="12.53" height="98" fill="#FF5B39"/></g></g></svg>
