@@ -13,8 +13,8 @@
 <text x="24" y="174" font-size="17" font-weight="500" text-anchor="start" fill="#BDBDB8">Past 12 months</text>
 <rect x="308.00" y="76" width="1.00" height="103" fill="#434448"/>
 <text x="328" y="94" font-size="19" font-weight="500" text-anchor="start" fill="#F6F1E6">Current streak</text>
-<text x="328" y="141" font-size="37" font-weight="700" text-anchor="start" fill="#F6F1E6">2 days</text>
-<text x="328" y="174" font-size="17" font-weight="500" text-anchor="start" fill="#BDBDB8">Dec 30 – Dec 31</text>
+<text x="328" y="141" font-size="37" font-weight="700" text-anchor="start" fill="#F6F1E6">0 days</text>
+<text x="328" y="174" font-size="17" font-weight="500" text-anchor="start" fill="#BDBDB8">—</text>
 <rect x="612.00" y="76" width="1.00" height="103" fill="#434448"/>
 <text x="632" y="94" font-size="19" font-weight="500" text-anchor="start" fill="#F6F1E6">Longest streak</text>
 <text x="632" y="141" font-size="37" font-weight="700" text-anchor="start" fill="#F6F1E6">2 days</text>
